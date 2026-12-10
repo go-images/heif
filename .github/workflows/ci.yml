@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       - run: go version
       - run: go vet ./...
       - run: go build ./...
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       # GOMEMLIMIT makes the collector work harder; ulimit -v (Linux only, darwin does not
       # enforce it) makes an allocation the file should not have caused fail the process.
       # The Security tests also assert, by TotalAlloc, how much each refusal allocates.
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       - name: Fuzz Decode
         run: go test -run '^$' -fuzz '^FuzzDecode$' -fuzztime 60s .
 
@@ -68,6 +68,6 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       - run: go install golang.org/x/vuln/cmd/govulncheck@v1.3.0
       - run: govulncheck ./...
